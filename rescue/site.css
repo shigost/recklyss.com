@@ -1,0 +1,128 @@
+/* RECKLYSS Studios: rescue copy of the Universe site.
+   Desktop positions were measured from the live pages at 1280px wide.
+   --x is measured from the page centre; --y from the top of the page. */
+@font-face{font-family:"Rubik";src:url(fonts/rubik-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rubik";src:url(fonts/rubik-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Rubik";src:url(fonts/rubik-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(fonts/archivo-narrow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(fonts/roboto-mono-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Tomorrow";src:url(fonts/tomorrow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#2b2b2b;font:400 13px/16px Rubik,sans-serif;letter-spacing:1.45px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0f52ff;outline-offset:3px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:#fff;height:46px;color:#1450e6}
+.nav.has-dots{height:72px}
+.nav ul{display:flex;justify-content:center;gap:32px;list-style:none;margin:0;padding:9px 16px 0 0;font:600 14.3px/26px Tomorrow,sans-serif;letter-spacing:1.7px}
+.nav li a{display:block}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dots{display:flex;justify-content:center;gap:0;margin-top:3px}
+.dots a{width:16px;height:24px;display:grid;place-items:center}
+.dots a::before{content:"";width:8px;height:8px;border-radius:50%;background:#96b0fb}
+.dots a[aria-current]::before{background:#0f52f5}
+
+.stage{position:relative;min-height:var(--H);overflow:hidden}
+.e{display:block;position:absolute;left:calc(50% + var(--x));top:var(--y);width:var(--w);height:var(--h,auto);margin:0}
+.full{position:absolute;left:0;top:var(--y);width:100%;height:var(--h);display:block}
+.anchor{position:absolute;top:var(--y)}
+.g{display:contents}.item{display:contents}
+[class*="t-"]{text-align:center;margin:0}
+.t-p{font:400 13px/16px Rubik,sans-serif;letter-spacing:1.45px}
+.t-h1{font:400 64px/78px "League Gothic",Impact,sans-serif;letter-spacing:7.1px;color:#000060}
+.t-h2{font:400 30px/36px Rubik,sans-serif;letter-spacing:3px;color:#2a2742}
+.t-h3{font:700 20.5px/24.5px "Archivo Narrow","Helvetica Neue",sans-serif;letter-spacing:2.1px;color:#1b1b1b}
+.t-mono{font:400 14.4px/17.4px "Roboto Mono",monospace;letter-spacing:1.76px;color:#1f58dd}
+.caps{letter-spacing:1.35px}
+.dim{color:#33343c}
+
+.im img{width:100%;height:100%;object-fit:cover}
+.im.r32{border-radius:32px;overflow:hidden}
+.im.round{border-radius:50%;overflow:hidden}
+.im.nh{overflow:hidden}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:32px;font:400 20px/1 "League Gothic",Impact,sans-serif;letter-spacing:0;white-space:nowrap}
+.b-grey{color:#1450e6;background:linear-gradient(#fff,#ececec 18%,#c6c6c6 50%,#ececec 78%,#fff)}
+.btn.b-blue{font-size:22.6px}
+.b-blue{color:#fff;background:linear-gradient(#1450dc,#2f6be0 25%,#5a95fb 68%,#8cc3fb 82%,#5b9bff 90%,#1463ff)}
+a.btn,a.ic{transition:filter .2s,transform .2s}
+a.btn:hover,a.ic:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ic{display:grid;place-items:center;border-radius:50%}
+.ic svg{width:42%;fill:none;stroke:currentColor;stroke-width:2.2}
+.ic.pill{border-radius:47px}.ic.pill svg{width:54px}
+.typing{border:2px solid #e2e3ec;border-radius:8px;box-shadow:0 2px 8px rgba(30,30,80,.12);background:#fff;display:grid;place-items:center;font:400 32px/1.2 "Liberation Sans",Arial,sans-serif;letter-spacing:0;color:#14141c}
+.typed::after{content:"";display:inline-block;width:2px;height:1.15em;background:#14141c;vertical-align:-.22em;margin-left:1px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.hero{position:absolute;inset:var(--y) 0 auto;height:var(--h);background:linear-gradient(135deg,#001f3d,#000d1c 50%,#000)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.banner{position:absolute;inset:8px 8px auto;height:42px;padding:0 21px;display:flex;align-items:center;gap:12px;background:#e0e4ff;color:#000;font:400 14px/1.2 Rubik,sans-serif;letter-spacing:0}
+.banner b,.banner a{color:#0a6cf0;font-weight:700}.banner a{font-weight:400;border-bottom:1px solid}
+.game{background:linear-gradient(#000,#001c50);color:#0ff;cursor:pointer}
+.game canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;right:10px;top:4px;margin:0;text-align:right;font:16px/30px "Liberation Mono","Courier New",monospace;letter-spacing:0;pointer-events:none}
+.soon{position:absolute;left:0;right:0;top:371px;text-align:center;font:36px/1 "Liberation Sans",Arial,sans-serif;letter-spacing:2px;color:#00f6ff;text-shadow:0 0 6px #00d5ff,0 0 14px #00a5ff}
+.rsvp{display:flex;align-items:center;border:1px solid #a9a9a9;border-radius:25px;padding:4px}
+.rsvp input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:15px "Liberation Sans",Arial,sans-serif;height:39px}
+.rsvp button{border:0;border-radius:20px;width:72px;height:39px;font:700 13px Rubik,sans-serif;letter-spacing:.5px;cursor:pointer}
+.soup{position:absolute;left:17%;top:20%;width:66%!important;height:67%!important;object-fit:contain!important}
+.soup:not([src]){display:none}
+
+.thumbgal .main{height:528px;overflow:hidden}.thumbgal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:1px}
+.thumbs button{padding:0;border:0;aspect-ratio:1;cursor:pointer;background:none}
+.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs [aria-current] img{opacity:.5}
+.eq{display:flex;justify-content:space-between}.eq i{width:85.5px;height:100%;background:#d4d4d4}
+.planet{border-radius:50%;overflow:hidden}
+.dark{background:#000}.space{background:#000}
+.spacelabel{position:absolute;left:40px;top:76px;margin:0;color:#fff;font:14px/16px "Liberation Sans",Arial,sans-serif;letter-spacing:0}
+.spacefoot{background:#05051a}
+.slides{padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.slides img{width:100%;height:100%;object-fit:cover}
+.sdots{position:absolute;left:0;right:0;bottom:17px;display:flex;justify-content:center;gap:8px}
+.sdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)}.sdots i.on{background:#fff}
+.formcard{border:1px solid #d9d9d9;border-radius:12px;padding:25px 24px 28px 25px;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#fff;color:#000;font:14px/16px "Liberation Sans",Arial,sans-serif;letter-spacing:0;scroll-margin-top:60px}
+.formcard .prog{height:10px;border-radius:5px;background:#ddd}
+.formcard h2{margin:22px 0 16px;font-size:26px;line-height:30px;text-align:center;color:#1772f0}
+.formcard .sub{margin:0 0 20px;font-size:16px;line-height:20px;text-align:center;color:#1772f0}
+.formcard .note{margin:0 0 20px;text-align:center}
+.formcard label{display:block;margin-bottom:10px}
+.formcard input,.formcard select,.formcard textarea{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #ccc;border-radius:5px;background:#f9f9f9;font:14px/18px "Liberation Sans",Arial,sans-serif}
+.formcard .attach{margin:4px 0 16px;color:#555}
+.formcard button{width:100%;padding:13px;border:0;border-radius:6px;background:#1772f0;color:#fff;font:700 15px "Liberation Sans",Arial,sans-serif;cursor:pointer}
+.gifs{display:grid;grid-template-columns:20fr 30fr 30fr 20fr}.gifs img{width:100%;height:100%;object-fit:cover;min-height:0}
+.prices div{display:grid;grid-template-columns:1fr 1fr;text-align:center;line-height:15.8px}.prices dd{margin:0}
+.flow{max-width:560px;margin:0 auto;padding:110px 20px 80px;text-align:center;display:grid;gap:22px;justify-items:center}
+.flow .btn{padding:12px 20px}.flow a:not(.btn){color:#1450e6}
+.sent{position:fixed;left:50%;bottom:24px;translate:-50%;z-index:30;padding:12px 18px;border-radius:24px;background:#000060;color:#fff;max-width:90vw;text-align:center}
+
+/* Phones and small tablets: the same content in one column */
+@media (max-width:799px){
+  .nav ul{gap:0;justify-content:space-between;padding:9px 14px 0;font-size:clamp(9.5px,3vw,14px);letter-spacing:.5px}
+  .stage{min-height:0;padding:66px 0 30px}.has-dots+.stage{padding-top:72px}
+  .e{position:relative;left:auto;top:auto;width:min(var(--w),calc(100vw - 40px));height:auto;margin:0 auto 24px}
+  .full{position:relative;top:auto;margin:0 0 28px;height:min(var(--h),30vw)}
+  .rule{height:7px}
+  .im img{height:auto}.im.round img,.im.nh img{aspect-ratio:1}
+  .btn.e{width:max-content;min-width:min(var(--w),80vw);height:max(var(--h),44px);padding:0 18px}
+  .ic.e{width:var(--w);height:var(--h);max-width:192px}
+  .g{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 16px;margin-bottom:28px}.g .e{margin:0}
+  .item{display:block;margin-bottom:44px}.item .t-mono{margin-top:-16px}
+  .t-h1{font-size:46px;line-height:56px;letter-spacing:4px}.t-h2{font-size:24px;line-height:31px;letter-spacing:2px}
+  .hero{position:relative;top:auto;height:auto;padding:74px 0 60px;margin-bottom:0}
+  .hero .im{width:min(62vw,300px)}.banner{height:auto;padding:10px 14px;flex-wrap:wrap;gap:4px 10px}
+  .typing{height:70px;font-size:22px}
+  .game{height:420px}.soon{top:auto;bottom:24%;font-size:7vw}
+  .rsvp{height:49px}.eq{height:90px}.eq i{width:11%}
+  .thumbgal .main{height:auto;aspect-ratio:1.06}.slides{aspect-ratio:.72}.slides img{height:100%}
+  .gifs{height:48vw;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .prices div{padding:0 0 14px;grid-template-columns:1fr}.prices dd{color:#1450e6}
+  .anchor{position:relative;top:-60px;display:block}
+  .dark .stage{min-height:100vh;padding-top:120px}.planet{margin-bottom:120px}.planet:nth-of-type(odd){translate:-24vw}.planet:nth-of-type(even){translate:24vw}
+  .spacelabel{left:20px;top:66px}.spacefoot{display:none}.caps{letter-spacing:1.35px}
+.dim{color:#9aa}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typed::after{animation:none}a.btn,a.ic{transition:none}}
