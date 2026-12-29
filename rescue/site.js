@@ -73,6 +73,51 @@
     });
   });
 
+  // Picture grids open full size, like the live galleries
+  const zoom = document.createElement('dialog');
+  zoom.className = 'zoom';
+  zoom.innerHTML = '<img alt=""><button class="p" aria-label="Previous">‹</button><button class="n" aria-label="Next">›</button><button class="x" aria-label="Close">×</button>';
+  let set = [], at = 0;
+  const flip = d => { at = (at + d + set.length) % set.length; const z = zoom.firstChild; z.src = set[at].src; z.alt = set[at].alt; };
+  if (all('.tiles').length) document.body.append(zoom);
+  zoom.querySelector('.p').onclick = () => flip(-1);
+  zoom.querySelector('.n').onclick = () => flip(1);
+  zoom.querySelector('.x').onclick = () => zoom.close();
+  zoom.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') flip(-1); if (e.key === 'ArrowRight') flip(1); });
+  all('.tiles').forEach(g => {
+    const pics = all('img', g);
+    all('button', g).forEach((b, i) => b.onclick = () => { set = pics; at = i; flip(0); zoom.showModal(); });
+  });
+
+  // 2D and 3D painters, recreated from the live screens. Mouse and pen only, so phones can still scroll.
+  all('.painter').forEach(box => {
+    const c = box.querySelector('canvas'), x = c.getContext('2d'), deep = box.dataset.paint === '3d';
+    let color = '#ff3c3c', last = null;
+    const size = () => { c.width = c.clientWidth; c.height = c.clientHeight; };
+    const dab = (px, py) => {
+      const r = deep ? 16 : 5;
+      if (deep) {
+        const g = x.createRadialGradient(px - r * .35, py - r * .4, 1, px, py, r);
+        g.addColorStop(0, '#fff'); g.addColorStop(.3, color); g.addColorStop(.75, color); g.addColorStop(1, '#0008');
+        x.fillStyle = g;
+      } else x.fillStyle = color;
+      x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    };
+    const spot = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    c.onpointerdown = e => { if (e.pointerType === 'touch') return; c.setPointerCapture(e.pointerId); last = spot(e); dab(...last); };
+    c.onpointermove = e => {
+      if (!last) return;
+      const p = spot(e), n = Math.max(1, Math.ceil(Math.hypot(p[0] - last[0], p[1] - last[1]) / (deep ? 9 : 2)));
+      for (let i = 1; i <= n; i++) dab(last[0] + (p[0] - last[0]) * i / n, last[1] + (p[1] - last[1]) * i / n);
+      last = p;
+    };
+    c.onpointerup = c.onpointercancel = () => { last = null; };
+    const picks = all('[data-c]', box);
+    picks.forEach(b => b.onclick = () => { picks.forEach(o => o.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true'); color = b.dataset.c; });
+    box.querySelector('.reset').onclick = size;
+    size();
+  });
+
   // Forms open an email to info@recklyss.com, because Universe's form service ends with the old site.
   all('form[data-mail]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();

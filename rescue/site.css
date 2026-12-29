@@ -99,6 +99,27 @@ a.btn:hover,a.ic:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .flow .btn{padding:12px 20px}.flow a:not(.btn){color:#1450e6}
 .sent{position:fixed;left:50%;bottom:24px;translate:-50%;z-index:30;padding:12px 18px;border-radius:24px;background:#000060;color:#fff;max-width:90vw;text-align:center}
 
+/* Project Hobbs and Gaming */
+.im.sq img{height:100%}
+.tiles{display:grid;gap:1px}.tiles button{padding:0;border:0;background:none;cursor:zoom-in;min-width:0;min-height:0;overflow:hidden}
+.tiles img{width:100%;height:100%;object-fit:cover}
+.c2{grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}.c3{grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr}.c3 button{grid-column:span 2}
+.last1 button:last-child{grid-column:1/-1}.last2 button:nth-last-child(-n+2){grid-column:span 3}
+.wide{grid-template-rows:repeat(4,191px)}.wide img{object-fit:contain}.wide button:last-child{grid-column:1/-1;width:340px;height:191px;margin-top:24px}.wide{gap:1.3px 1px}
+.fit button:nth-child(1) img{object-fit:contain}
+.marks .sdots i{background:#d5d5d5}.marks .sdots i.on{background:#9d2235}
+.film video,.film img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.spot iframe{border:0;border-radius:12px;width:100%;height:100%;display:block;background:#1f1f1f}
+.rsvp.beta{background:#fff}.beta input{letter-spacing:0}.rsvp.beta button{width:87px;background:#43d97b;color:#fff}
+.painter{background:#000}.tools{display:flex;justify-content:center;align-items:center;gap:10px}
+.tools button{width:40px;height:40px;border:0;border-radius:50%;padding:0;cursor:pointer}.tools [aria-pressed]{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+.tools .reset{width:120px;height:50px;border-radius:5px;margin-left:5px;background:#444;color:#fff;font:14px "Liberation Sans",Arial,sans-serif;letter-spacing:0}
+.painter canvas{display:block;width:100%;height:502px;margin-top:10px;border:solid #e8e8e8;border-width:1px 0;cursor:crosshair}
+.zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
+.zoom img{position:absolute;inset:0;margin:auto;max-width:calc(100% - 128px);max-height:94%}
+.zoom button{position:absolute;width:64px;height:64px;border:0;background:none;color:#ddd;font:34px/1 "Liberation Sans",Arial,sans-serif;cursor:pointer}
+.zoom .x{right:0;top:0}.zoom .p{left:0;top:calc(50% - 32px)}.zoom .n{right:0;top:calc(50% - 32px)}
+
 /* Phones and small tablets: the same content in one column */
 @media (max-width:799px){
   .nav ul{gap:0;justify-content:space-between;padding:9px 14px 0;font-size:clamp(9.5px,3vw,14px);letter-spacing:.5px}
@@ -122,6 +143,9 @@ a.btn:hover,a.ic:hover{filter:brightness(1.08);transform:translateY(-1px)}
   .prices div{padding:0 0 14px;grid-template-columns:1fr}.prices dd{color:#1450e6}
   .anchor{position:relative;top:-60px;display:block}
   .dark .stage{min-height:100vh;padding-top:120px}.planet{margin-bottom:120px}.planet:nth-of-type(odd){translate:-24vw}.planet:nth-of-type(even){translate:24vw}
+  .tiles button{aspect-ratio:1}.wide{grid-template-rows:none;grid-template-columns:1fr 1fr}.wide button,.wide button:last-child{grid-column:auto;width:auto;height:auto;margin:0;aspect-ratio:1.78}.c3.tall button{aspect-ratio:.75}.last1 button:last-child{aspect-ratio:2}.last2 button:nth-last-child(-n+2){aspect-ratio:1.5}
+  .tiles.fit,.im.pair{margin-bottom:24px}.slides.marks{aspect-ratio:1.35}.film{aspect-ratio:1.31;margin-bottom:0}.film+.film{margin-bottom:24px}.spot{height:352px}.beta{margin-top:-10px}
+  .painter{padding-bottom:12px}.tools{flex-wrap:wrap;padding:14px 10px 0!important}.painter canvas{height:300px}.zoom img{max-width:100%;max-height:80%}.zoom .p,.zoom .n{top:auto;bottom:0}
   .spacelabel{left:20px;top:66px}.spacefoot{display:none}.caps{letter-spacing:1.35px}
 .dim{color:#9aa}
 }
