@@ -108,7 +108,7 @@ a.btn:hover,a.ic:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .last1 button:last-child{grid-column:1/-1}.last2 button:nth-last-child(-n+2){grid-column:span 3}
 .wide{grid-template-rows:repeat(4,191px)}.wide img{object-fit:contain}.wide button:last-child{grid-column:1/-1;width:340px;height:191px;margin-top:24px}.wide{gap:1.3px 1px}
 .fit button:nth-child(1) img{object-fit:contain}
-.marks .sdots i{background:#d5d5d5}.marks .sdots i.on{background:#9d2235}
+.marks .sdots i{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}.marks .sdots i.on{box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .film video,.film img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .spot iframe{border:0;border-radius:12px;width:100%;height:100%;display:block;background:#1f1f1f}
 .rsvp.beta{background:#fff}.beta input{letter-spacing:0}.rsvp.beta button{width:87px;background:#43d97b;color:#fff}

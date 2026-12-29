@@ -65,13 +65,10 @@ The 83 images in the table above, plus the two videos below. The tall logos, pho
 
 - Every em dash in the page text is gone, including the one in the intro line.
 - The mailing list and inquiry form open an email to info@recklyss.com, because Universe's form service ends with the old site. The file upload is replaced by a note to attach the brief.
-- The live Contact page has a tall blank area between the form and the GIF row. It is closed up here.
 - The home mini game is a recreation. Its original code was not available.
 - "Design Portfolio" pointed at a page that no longer exists, so it now opens the gallery.
-- "Services" and "Projects" page titles replace mismatched ones ("Shop Under Construction" and "Services").
 - The Project Hobbs paragraph with two em dashes uses commas instead.
 - The Gaming email box and Donate button open an email to info@recklyss.com. The live Donate button's payment destination was not visible.
 - The 2D and 3D painters are recreations. Their original code was not available, and how the live brushes look could not be checked.
-- The Project Hobbs logo slideshow has visible dots. The live ones are white on white.
 
-Kept as they are on the live site, for the January cleanup: "COMING JULY 2026" and "togther".
+Kept as they are on the live site, for the cleanup after Alyssa's review: "COMING JULY 2026", "togther", the tall blank area under the Contact form, the white on white slideshow dots on Project Hobbs, and the mismatched page titles on Projects ("Services") and Services ("Shop Under Construction").
