@@ -8,7 +8,7 @@ To preview: `python3 -m http.server 8000 --directory rescue`, then open http://l
 
 ## Pages
 
-Home, `stills/`, `resume/`, `projects/`, `projects/gallery/`, `art/`, `services/`, `space/`, `contact/`, `project-hobbs/`, `gaming/`. Small extras those pages link to: `contact/privacy/`, redirects at `contact/form/` and `contact/services/`.
+Home, `stills/`, `resume/`, `projects/`, `projects/gallery/`, `art/`, `services/`, `space/`, `contact/`, `project-hobbs/`, `gaming/`. The live Contact page is one long scroll, so `contact/form/`, `contact/services/`, and `contact/privacy/` redirect to their sections of it.
 
 ## Swapping in the originals
 
@@ -53,6 +53,10 @@ The images in `media/` are stand-ins captured from the live site, up to about 1,
 
 The `gallery-*.png` badges are captures of a logo and its starburst together, so replace those only with a matching composite. `gallery-header.jpg` came from Unsplash. The home, services, gallery, and contact GIFs load from Giphy, with `gif-*-poster.jpg` stills behind them.
 
+### What still needs the original media download
+
+The 83 images in the table above, plus the two videos below. The tall logos, photos, and paintings gain the most, because their captures are only about 540 to 970px wide. The ten `hobbs-system-*` files are about 1,365px wide, the size Universe shows them, so they matter least.
+
 ### Two videos still to save
 
 `gaming/` has two videos that could not be downloaded here, so stills show in their places: `gaming-intro.jpg` (looping forest scene) and `gaming-shigost.jpg` (39 seconds, with player controls). Save both before Universe closes and put them in `media/` as `gaming-intro.mp4` and `gaming-shigost.mp4`. Then replace each still's `<img>` in `gaming/index.html` with a `<video>`, using the still as the poster.
@@ -61,6 +65,7 @@ The `gallery-*.png` badges are captures of a logo and its starburst together, so
 
 - Every em dash in the page text is gone, including the one in the intro line.
 - The mailing list and inquiry form open an email to info@recklyss.com, because Universe's form service ends with the old site. The file upload is replaced by a note to attach the brief.
+- The live Contact page has a tall blank area between the form and the GIF row. It is closed up here.
 - The home mini game is a recreation. Its original code was not available.
 - "Design Portfolio" pointed at a page that no longer exists, so it now opens the gallery.
 - "Services" and "Projects" page titles replace mismatched ones ("Shop Under Construction" and "Services").
